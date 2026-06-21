@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jordan Vance — Code Runner // Portfolio</title>
+<meta name="description" content="Jordan Vance — Full-Stack Developer. Scroll to play.">
+
+<!-- Fonts: Orbitron (display/HUD), Rajdhani (body/UI), Share Tech Mono (terminal/data) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ BOOT / LOADER ============ -->
+<div id="loader" aria-hidden="true">
+  <div class="loader-inner">
+    <div class="loader-logo">JV<span class="cursor-blink">_</span></div>
+    <div class="loader-bar-track">
+      <div class="loader-bar-fill" id="loaderFill"></div>
+    </div>
+    <div class="loader-text" id="loaderText">INITIALIZING CITY GRID... 0%</div>
+  </div>
+</div>
+
+<!-- ============ PERSISTENT WORLD (parallax background, lives behind every section) ============ -->
+<div class="world" aria-hidden="true">
+  <canvas id="particleCanvas"></canvas>
+  <div class="world-stars"></div>
+  <div class="world-sun"></div>
+  <div class="world-skyline world-skyline--back"></div>
+  <div class="world-skyline world-skyline--front"></div>
+  <div class="world-grid"></div>
+</div>
+<div class="scanlines" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+
+<!-- ============ HUD ============ -->
+<header class="hud">
+  <div class="xp-track" role="progressbar" aria-label="Scroll progress" aria-valuemin="0" aria-valuemax="100">
+    <div class="xp-fill" id="xpFill"></div>
+  </div>
+  <div class="hud-nav">
+    <a href="#hero" class="hud-logo">JV<span class="hud-logo-dot">_</span></a>
+    <nav class="hud-links" id="hudLinks">
+      <a href="#about" data-nav>Player</a>
+      <a href="#skills" data-nav>Skills</a>
+      <a href="#projects" data-nav>Missions</a>
+      <a href="#journey" data-nav>Journey</a>
+      <a href="#contact" data-nav>Contact</a>
+    </nav>
+    <div class="hud-level" id="hudLevel">LVL&nbsp;1</div>
+    <button class="hud-burger" id="hudBurger" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- ============ LEVEL-SELECT RAIL (desktop side nav) ============ -->
+<nav class="rail" id="rail" aria-label="Section quick-select">
+  <a href="#hero" class="rail-dot is-active" data-rail data-label="Start"><span></span></a>
+  <a href="#about" class="rail-dot" data-rail data-label="Player"><span></span></a>
+  <a href="#skills" class="rail-dot" data-rail data-label="Skills"><span></span></a>
+  <a href="#projects" class="rail-dot" data-rail data-label="Missions"><span></span></a>
+  <a href="#journey" class="rail-dot" data-rail data-label="Journey"><span></span></a>
+  <a href="#contact" class="rail-dot" data-rail data-label="Contact"><span></span></a>
+</nav>
+
+<!-- ============ MOBILE MENU OVERLAY ============ -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" data-nav>01 — Player</a>
+  <a href="#skills" data-nav>02 — Skills</a>
+  <a href="#projects" data-nav>03 — Missions</a>
+  <a href="#journey" data-nav>04 — Journey</a>
+  <a href="#contact" data-nav>05 — Contact</a>
+</div>
+
+<main>
+
+  <!-- ============ HERO / LEVEL 1 — START SCREEN ============ -->
+  <section id="hero" class="screen screen--hero" data-level="1" data-level-label="LVL 1 — START">
+    <div class="screen-inner hero-inner">
+      <p class="eyebrow reveal">SAVE FILE LOADED // WELCOME BACK</p>
+      <h1 class="hero-title glitch" data-text="JORDAN VANCE">JORDAN VANCE</h1>
+      <p class="hero-role reveal">FULL-STACK DEVELOPER&nbsp;&nbsp;//&nbsp;&nbsp;CODE RUNNER</p>
+      <p class="hero-sub reveal">
+        Turns specs into interfaces that don't lag. Currently grinding side quests
+        in React, Node, and whatever the backlog throws next.
+      </p>
+      <div class="hero-actions reveal">
+        <a href="#projects" class="btn btn--primary">
+          <span>PRESS START</span>
+        </a>
+        <a href="#contact" class="btn btn--ghost">
+          <span>LOAD CONTACT</span>
+        </a>
+      </div>
+    </div>
+    <a href="#about" class="scroll-hint reveal" aria-label="Scroll down">
+      <span>SCROLL TO PLAY</span>
+      <i class="scroll-hint-arrow"></i>
+    </a>
+  </section>
+
+  <!-- ============ ABOUT / LEVEL 2 — PLAYER PROFILE ============ -->
+  <section id="about" class="screen" data-level="2" data-level-label="LVL 2 — PLAYER PROFILE">
+    <div class="screen-inner about-grid">
+
+      <div class="player-card reveal">
+        <div class="player-frame">
+          <span class="player-initials">JV</span>
+          <svg class="player-hex" viewBox="0 0 100 110" aria-hidden="true">
+            <polygon points="50,2 97,27 97,83 50,108 3,83 3,27" />
+          </svg>
+        </div>
+        <p class="player-class">CLASS: Full-Stack Developer</p>
+        <p class="player-loc">BASE: [Your City]</p>
+      </div>
+
+      <div class="about-content">
+        <p class="eyebrow reveal">CHARACTER SHEET</p>
+        <h2 class="section-title reveal">Player Profile</h2>
+        <p class="about-bio reveal">
+          Started in <strong>20XX</strong> modding websites for fun, leveled up through
+          internships and side projects, and now ships production code for a living.
+          I like turning messy requirements into interfaces people don't have to think
+          about. Off duty: mechanical keyboards, retro games, and way too much coffee.
+        </p>
+
+        <div class="stat-list">
+          <div class="stat reveal" data-percent="88">
+            <div class="stat-head"><span>Frontend Craft</span><span class="stat-num">00</span></div>
+            <div class="stat-track"><div class="stat-fill"></div></div>
+          </div>
+          <div class="stat reveal" data-percent="82">
+            <div class="stat-head"><span>Backend Logic</span><span class="stat-num">00</span></div>
+            <div class="stat-track"><div class="stat-fill"></div></div>
+          </div>
+          <div class="stat reveal" data-percent="95">
+            <div class="stat-head"><span>Problem Solving</span><span class="stat-num">00</span></div>
+            <div class="stat-track"><div class="stat-fill"></div></div>
+          </div>
+          <div class="stat reveal" data-percent="78">
+            <div class="stat-head"><span>Team Co-op</span><span class="stat-num">00</span></div>
+            <div class="stat-track"><div class="stat-fill"></div></div>
+          </div>
+          <div class="stat reveal" data-percent="99">
+            <div class="stat-head"><span>Debugging Patience</span><span class="stat-num">00</span></div>
+            <div class="stat-track"><div class="stat-fill"></div></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============ SKILLS / LEVEL 3 — SKILL TREE ============ -->
+  <section id="skills" class="screen" data-level="3" data-level-label="LVL 3 — SKILL TREE">
+    <div class="screen-inner">
+      <p class="eyebrow reveal">EQUIPMENT &amp; ABILITIES</p>
+      <h2 class="section-title reveal">Skill Tree</h2>
+      <p class="section-sub reveal">Hover a node to inspect. Every node here has been used in shipped work.</p>
+
+      <div class="tree">
+        <div class="tree-branch reveal">
+          <h3 class="tree-branch-title">Frontend</h3>
+          <div class="node-grid">
+            <button class="node" data-tip="Markup &amp; structure"><span>HTML5</span></button>
+            <button class="node" data-tip="Layout &amp; styling"><span>CSS3</span></button>
+            <button class="node" data-tip="The language of the web"><span>JavaScript</span></button>
+            <button class="node" data-tip="Component-based UI"><span>React</span></button>
+            <button class="node" data-tip="Progressive framework"><span>Vue</span></button>
+            <button class="node" data-tip="Typed JS at scale"><span>TypeScript</span></button>
+          </div>
+        </div>
+
+        <div class="tree-branch reveal">
+          <h3 class="tree-branch-title">Backend</h3>
+          <div class="node-grid">
+            <button class="node" data-tip="Server-side JS"><span>Node.js</span></button>
+            <button class="node" data-tip="Scripting &amp; data"><span>Python</span></button>
+            <button class="node" data-tip="REST APIs"><span>Express</span></button>
+            <button class="node" data-tip="Relational data"><span>PostgreSQL</span></button>
+            <button class="node" data-tip="Document store"><span>MongoDB</span></button>
+            <button class="node" data-tip="Real-time data"><span>GraphQL</span></button>
+          </div>
+        </div>
+
+        <div class="tree-branch reveal">
+          <h3 class="tree-branch-title">Tools &amp; Ops</h3>
+          <div class="node-grid">
+            <button class="node" data-tip="Version control"><span>Git</span></button>
+            <button class="node" data-tip="Containers"><span>Docker</span></button>
+            <button class="node" data-tip="Design handoff"><span>Figma</span></button>
+            <button class="node" data-tip="Cloud infra"><span>AWS</span></button>
+            <button class="node" data-tip="Shell &amp; servers"><span>Linux</span></button>
+            <button class="node" data-tip="Continuous deploy"><span>CI/CD</span></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROJECTS / LEVEL 4 — MISSION LOG ============ -->
+  <section id="projects" class="screen" data-level="4" data-level-label="LVL 4 — MISSION LOG">
+    <div class="screen-inner">
+      <p class="eyebrow reveal">SELECT YOUR MISSION</p>
+      <h2 class="section-title reveal">Mission Log</h2>
+      <p class="section-sub reveal">Four shipped builds. Difficulty rated, loot tagged.</p>
+
+      <div class="mission-grid">
+
+        <article class="mission reveal">
+          <div class="mission-head">
+            <span class="mission-id">M-01</span>
+            <span class="mission-diff" data-diff="4" aria-label="Difficulty 4 of 5">★★★★☆</span>
+          </div>
+          <h3 class="mission-title">Neon Cart</h3>
+          <p class="mission-desc">Real-time inventory, Stripe checkout, and an analytics dashboard for store owners.</p>
+          <ul class="mission-tags">
+            <li>React</li><li>Node</li><li>PostgreSQL</li><li>Stripe</li>
+          </ul>
+          <div class="mission-actions">
+            <a href="#" class="btn btn--small btn--primary">VIEW MISSION</a>
+            <a href="#" class="btn btn--small btn--ghost">SOURCE</a>
+          </div>
+        </article>
+
+        <article class="mission reveal">
+          <div class="mission-head">
+            <span class="mission-id">M-02</span>
+            <span class="mission-diff" data-diff="3" aria-label="Difficulty 3 of 5">★★★☆☆</span>
+          </div>
+          <h3 class="mission-title">Pixel Chat</h3>
+          <p class="mission-desc">WebSocket-powered messaging with rooms, reactions, and file sharing.</p>
+          <ul class="mission-tags">
+            <li>Socket.io</li><li>Express</li><li>MongoDB</li>
+          </ul>
+          <div class="mission-actions">
+            <a href="#" class="btn btn--small btn--primary">VIEW MISSION</a>
+            <a href="#" class="btn btn--small btn--ghost">SOURCE</a>
+          </div>
+        </article>
+
+        <article class="mission reveal">
+          <div class="mission-head">
+            <span class="mission-id">M-03</span>
+            <span class="mission-diff" data-diff="5" aria-label="Difficulty 5 of 5">★★★★★</span>
+          </div>
+          <h3 class="mission-title">Grid Runner</h3>
+          <p class="mission-desc">A synthwave endless-runner built on the Canvas API, with scores synced to a live leaderboard.</p>
+          <ul class="mission-tags">
+            <li>JavaScript</li><li>Canvas</li><li>Firebase</li>
+          </ul>
+          <div class="mission-actions">
+            <a href="#" class="btn btn--small btn--primary">VIEW MISSION</a>
+            <a href="#" class="btn btn--small btn--ghost">SOURCE</a>
+          </div>
+        </article>
+
+        <article class="mission reveal">
+          <div class="mission-head">
+            <span class="mission-id">M-04</span>
+            <span class="mission-diff" data-diff="3" aria-label="Difficulty 3 of 5">★★★☆☆</span>
+          </div>
+          <h3 class="mission-title">Data Forge</h3>
+          <p class="mission-desc">Pulls data from three APIs and renders live charts a non-technical team can actually read.</p>
+          <ul class="mission-tags">
+            <li>Vue</li><li>D3.js</li><li>Python</li>
+          </ul>
+          <div class="mission-actions">
+            <a href="#" class="btn btn--small btn--primary">VIEW MISSION</a>
+            <a href="#" class="btn btn--small btn--ghost">SOURCE</a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ JOURNEY / LEVEL 5 — PROGRESSION ============ -->
+  <section id="journey" class="screen" data-level="5" data-level-label="LVL 5 — PROGRESSION">
+    <div class="screen-inner">
+      <p class="eyebrow reveal">RUN HISTORY</p>
+      <h2 class="section-title reveal">Level Progression</h2>
+
+      <div class="timeline">
+        <div class="timeline-line"><div class="timeline-line-fill" id="timelineFill"></div></div>
+
+        <div class="tl-node reveal">
+          <span class="tl-badge">LVL 1</span>
+          <div class="tl-body">
+            <span class="tl-year">20XX</span>
+            <h3>Spawned</h3>
+            <p>Started learning to code — HTML and CSS tutorials, breaking things on purpose just to see why.</p>
+          </div>
+        </div>
+
+        <div class="tl-node reveal">
+          <span class="tl-badge">LVL 2</span>
+          <div class="tl-body">
+            <span class="tl-year">20XX</span>
+            <h3>First Quest</h3>
+            <p>Computer science degree / bootcamp completed. Shipped a first portfolio site that finally felt real.</p>
+          </div>
+        </div>
+
+        <div class="tl-node reveal">
+          <span class="tl-badge">LVL 3</span>
+          <div class="tl-body">
+            <span class="tl-year">20XX</span>
+            <h3>Joined the Guild</h3>
+            <p>Junior developer role at [Company]. Shipped a first production feature to real users.</p>
+          </div>
+        </div>
+
+        <div class="tl-node reveal">
+          <span class="tl-badge">LVL 4</span>
+          <div class="tl-body">
+            <span class="tl-year">20XX</span>
+            <h3>Boss Fight Cleared</h3>
+            <p>Promoted at [Company]. Owned a project end-to-end, from spec to deploy.</p>
+          </div>
+        </div>
+
+        <div class="tl-node reveal">
+          <span class="tl-badge tl-badge--now">NOW</span>
+          <div class="tl-body">
+            <span class="tl-year">Present</span>
+            <h3>Currently Grinding</h3>
+            <p>Open to new quests. Always building, always learning, always one commit deeper.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT / LEVEL 6 — FINAL TRANSMISSION ============ -->
+  <section id="contact" class="screen" data-level="6" data-level-label="LVL 6 — TRANSMISSION">
+    <div class="screen-inner contact-grid">
+
+      <div class="contact-intro">
+        <p class="eyebrow reveal">FINAL LEVEL</p>
+        <h2 class="section-title reveal">Open a Channel_</h2>
+        <p class="section-sub reveal">
+          Got a project, a job, or just want to talk shop? Send a transmission —
+          replies usually land within 48 hours.
+        </p>
+        <div class="social-row reveal">
+          <a href="#" class="social-btn" aria-label="GitHub">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.4 0 0 5.4 0 12c0 5.3 3.4 9.8 8.2 11.4.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.5-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.4 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11 11 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 24 12c0-6.6-5.4-12-12-12Z"/></svg>
+            <span>GitHub</span>
+          </a>
+          <a href="#" class="social-btn" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 20.4h-3.6v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9v5.7H9.2V9h3.5v1.6h.1c.5-.9 1.7-1.9 3.4-1.9 3.6 0 4.3 2.4 4.3 5.5v6.2ZM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2ZM7.1 20.4H3.5V9h3.6v11.4ZM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6C0 23.2.8 24 1.8 24h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0Z"/></svg>
+            <span>LinkedIn</span>
+          </a>
+          <a href="#" class="social-btn" aria-label="X / Twitter">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 1.6h3.6l-7.9 9 9.3 12.2h-7.3l-5.7-7.5-6.5 7.5H.8l8.4-9.6L.3 1.6h7.5l5.2 6.9 5.9-6.9Zm-1.3 19h2L6.5 3.3h-2L17.6 20.6Z"/></svg>
+            <span>X</span>
+          </a>
+          <a href="#" class="social-btn" aria-label="Email">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h20a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Zm1.8 2 8.2 6.6L20.2 6H3.8ZM21 7.9l-8.4 6.8a1 1 0 0 1-1.2 0L3 7.9V18h18V7.9Z"/></svg>
+            <span>Email</span>
+          </a>
+        </div>
+      </div>
+
+      <form class="terminal reveal" id="contactForm" novalidate>
+        <div class="terminal-bar">
+          <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          <span class="terminal-bar-title">transmission.sh</span>
+        </div>
+        <div class="terminal-body">
+          <label class="field">
+            <span>NAME_</span>
+            <input type="text" name="name" id="cName" required autocomplete="name">
+          </label>
+          <label class="field">
+            <span>EMAIL_</span>
+            <input type="email" name="email" id="cEmail" required autocomplete="email">
+          </label>
+          <label class="field">
+            <span>MESSAGE_</span>
+            <textarea name="message" id="cMessage" rows="4" required></textarea>
+          </label>
+          <button type="submit" class="btn btn--primary btn--block">
+            <span id="submitLabel">SEND TRANSMISSION</span>
+          </button>
+          <p class="terminal-note" id="formNote" aria-live="polite">&gt; awaiting input_</p>
+        </div>
+      </form>
+
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <p>© <span id="year">20XX</span> JORDAN VANCE — BUILT WITH HTML, CSS &amp; JS. NO FRAMEWORKS WERE HARMED.</p>
+    <a href="#hero" class="footer-restart">⟲ RESTART RUN</a>
+  </div>
+</footer>
+
+<!-- ============ ACHIEVEMENT TOAST ============ -->
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <span class="toast-tag">ACHIEVEMENT UNLOCKED</span>
+  <span class="toast-msg" id="toastMsg"></span>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
